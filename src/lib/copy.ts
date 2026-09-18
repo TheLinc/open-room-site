@@ -24,7 +24,7 @@ export const copy = {
   hero: {
     /** The first word becomes the voice pill; it stays in the markup for screen readers. */
     headline: "Talk to your agents without leaving your window.",
-    lead: "Give each Claude Code agent a name, a voice and its own folder. Say hey and the name from wherever you are, and it comes back when it's done or stuck.",
+    lead: "Each Claude Code agent gets a name, a voice and its own folder. Ask one for something, by voice or by typing, and get on with your own work.",
     download: "Download for Windows",
     source: "View the source",
     under: "macOS soon. Nothing leaves your machine.",
@@ -33,8 +33,8 @@ export const copy = {
   },
 
   how: {
-    title: "Three moves. No new window.",
-    lead: "Each agent is a real Claude Code session in its own folder. You address it by name, from wherever you are.",
+    title: "Name an agent, say the job, and it comes back.",
+    lead: "Each agent is a real Claude Code session in its own folder. You address it by name from wherever you are, without switching windows.",
     steps: [
       {
         id: "name",
@@ -58,7 +58,7 @@ export const copy = {
   },
 
   features: {
-    title: "Built for more than one at a time.",
+    title: "Run several agents at once without watching each one.",
     lead: "Each feature below comes from the app as it is today, not a roadmap.",
     items: [
       {

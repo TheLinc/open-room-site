@@ -246,11 +246,11 @@ export function Features() {
       id="features"
       className="mx-auto max-w-[1120px] px-6 pt-32 md:pt-40"
     >
-      <div className="max-w-[40ch]">
-        <h2 className="text-[34px] font-medium leading-[1.08] tracking-[-0.03em] md:text-[44px]">
+      <div>
+        <h2 className="max-w-[21ch] text-[34px] font-medium leading-[1.08] tracking-[-0.03em] md:text-[44px]">
           {copy.features.title}
         </h2>
-        <p className="mt-4 text-[17px] leading-[1.5] text-muted">
+        <p className="mt-4 max-w-[40ch] text-[17px] leading-[1.5] text-muted">
           {copy.features.lead}
         </p>
       </div>
