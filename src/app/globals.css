@@ -176,7 +176,18 @@ kbd {
   }
 }
 
-/* Reply voice meter and the thinking dots inside the app window. */
+/* Reply voice meter and the thinking dots inside the app window. The bars
+   are 6px tall and the box takes its baseline from the first bar's bottom
+   edge, so lifting it an eighth of an em puts the bars' centre on the centre
+   of the capitals at 13px, and scales with the text elsewhere. */
+.voice-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 0.5rem;
+  vertical-align: 0.125em;
+}
+
 .voice-meter.is-playing i {
   animation: meter 520ms ease-in-out infinite alternate;
   animation-delay: calc(var(--n, 0) * 80ms);

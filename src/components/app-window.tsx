@@ -220,7 +220,7 @@ export function AppWindow({ state }: { state: HeroState }) {
                       {r.text}
                       {r.playing ? (
                         <span
-                          className="voice-meter is-playing ml-2 inline-flex h-[10px] items-end gap-[2px] align-middle"
+                          className="voice-meter is-playing"
                           aria-hidden="true"
                         >
                           {[0, 1, 2, 3].map((n) => (

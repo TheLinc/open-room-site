@@ -220,7 +220,7 @@ function BackDemo() {
             Two files changed in{" "}
             <span className="font-mono text-[12px]">ci/</span>. Want the diff?
             <span
-              className="voice-meter is-playing ml-2 inline-flex h-[10px] items-center gap-[2px] align-middle"
+              className="voice-meter is-playing"
               aria-hidden="true"
             >
               {[0, 1, 2, 3].map((n) => (
