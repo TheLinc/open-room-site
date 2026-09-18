@@ -83,8 +83,8 @@ function Runs({
 }
 
 // One agent at its desk: furniture, screen, body and two hands as crisp
-// rects. The hands type in two frames; a glance shifts the body one cell and
-// shows two eyes at the edge of the head.
+// rects. The hands type in two frames; a glance shifts the body, hands and
+// eyes one cell while the desk stays put.
 function Agent({
   slot,
   status,
@@ -140,55 +140,59 @@ function Agent({
           />
         ) : null}
       </g>
-      {layers.furniture.map((r, i) => (
-        <rect
-          key={`f${i}`}
-          x={r.x}
-          y={r.y}
-          width={r.w}
-          height={1}
-          fill={furnitureColor[r.ch]}
-        />
-      ))}
-      <Runs runs={layers.body} fill={member.color} prefix="b" />
-      <g className="crew-hand crew-hand-l">
-        <Runs runs={layers.handL} fill={member.color} prefix="l" />
+      <g className="crew-furniture">
+        {layers.furniture.map((r, i) => (
+          <rect
+            key={`f${i}`}
+            x={r.x}
+            y={r.y}
+            width={r.w}
+            height={1}
+            fill={furnitureColor[r.ch]}
+          />
+        ))}
       </g>
-      <g className="crew-hand crew-hand-r">
-        <Runs runs={layers.handR} fill={member.color} prefix="r" />
-      </g>
-      {glancing ? (
-        <g className="crew-eyes">
-          <rect
-            x={head.x + head.w - 3}
-            y={head.y + 3}
-            width={1}
-            height={1}
-            fill="#ffffff"
-          />
-          <rect
-            x={head.x + head.w - 2}
-            y={head.y + 3}
-            width={1}
-            height={1}
-            fill="#1c1913"
-          />
-          <rect
-            x={head.x + head.w - 6}
-            y={head.y + 3}
-            width={1}
-            height={1}
-            fill="#ffffff"
-          />
-          <rect
-            x={head.x + head.w - 5}
-            y={head.y + 3}
-            width={1}
-            height={1}
-            fill="#1c1913"
-          />
+      <g className="crew-body">
+        <Runs runs={layers.body} fill={member.color} prefix="b" />
+        <g className="crew-hand crew-hand-l">
+          <Runs runs={layers.handL} fill={member.color} prefix="l" />
         </g>
-      ) : null}
+        <g className="crew-hand crew-hand-r">
+          <Runs runs={layers.handR} fill={member.color} prefix="r" />
+        </g>
+        {glancing ? (
+          <g className="crew-eyes">
+            <rect
+              x={head.x + head.w - 3}
+              y={head.y + 3}
+              width={1}
+              height={1}
+              fill="#ffffff"
+            />
+            <rect
+              x={head.x + head.w - 2}
+              y={head.y + 3}
+              width={1}
+              height={1}
+              fill="#1c1913"
+            />
+            <rect
+              x={head.x + head.w - 6}
+              y={head.y + 3}
+              width={1}
+              height={1}
+              fill="#ffffff"
+            />
+            <rect
+              x={head.x + head.w - 5}
+              y={head.y + 3}
+              width={1}
+              height={1}
+              fill="#1c1913"
+            />
+          </g>
+        ) : null}
+      </g>
     </g>
   );
 }

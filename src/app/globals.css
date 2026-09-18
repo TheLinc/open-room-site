@@ -104,9 +104,8 @@ kbd {
   }
 }
 
-.crew-agent.is-glancing > rect:not(.crew-screen),
-.crew-agent.is-glancing .crew-hand,
-.crew-agent.is-glancing .crew-eyes {
+/* The agent turns in its chair; the desk and screen do not move. */
+.crew-agent.is-glancing .crew-body {
   transform: translateX(1px);
 }
 
