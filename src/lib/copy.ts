@@ -26,7 +26,6 @@ export const copy = {
     headline: "Talk to your agents without leaving your window.",
     lead: "Each Claude Code agent gets a name, a voice and its own folder. Ask one for something, by voice or by typing, and get on with your own work.",
     download: "Download for Windows",
-    source: "View the source",
     under: "macOS soon. Nothing leaves your machine.",
     narration:
       "Example: you say hey Bit, run the tests. Bit starts working in its own folder. You ask Block about the CI pipeline while Bit works; Block checks, then asks permission to run the deploy command, and you allow it once. Bit reports that the tests passed. You ask Terminal what Block changed, and it asks whether you want the diff. Block reports that staging is live.",

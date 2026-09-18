@@ -2,7 +2,7 @@
 
 import { AppWindow } from "@/components/app-window";
 import { CrewDesks, DESKS_H, DESKS_W } from "@/components/crew-desks";
-import { DownloadButton, SourceButton } from "@/components/download-button";
+import { DownloadButton } from "@/components/download-button";
 import { HeroField } from "@/components/hero-field";
 import { NotifyForm } from "@/components/notify-form";
 import { VoicePill } from "@/components/voice-pill";
@@ -42,18 +42,15 @@ export function Hero({ download }: { download: string | null }) {
         </p>
         {download ? (
           <>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-5 flex justify-center">
               <DownloadButton size="lg" href={download} />
-              <SourceButton />
             </div>
             <p className="mt-3 font-mono text-[13px] text-ink-2">
               {copy.hero.under}
             </p>
           </>
         ) : (
-          <NotifyForm id="notify" align="center" className="mt-5">
-            <SourceButton />
-          </NotifyForm>
+          <NotifyForm id="notify" align="center" className="mt-5" />
         )}
       </div>
 

@@ -5,6 +5,10 @@ import { DownloadButton } from "@/components/download-button";
 import { GitHubIcon, StarIcon } from "@/components/icons";
 import logo from "@/assets/brand/logo.png";
 
+// The GitHub chip is off until the repo is ready to be pointed at. Flip this
+// to bring it back; the star count still reaches the open-source section.
+const SHOW_GITHUB = false;
+
 export function SiteHeader({
   stars,
   download,
@@ -43,25 +47,27 @@ export function SiteHeader({
               {item.label}
             </a>
           ))}
-          <a
-            href={links.github}
-            className="hidden items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-[13px] text-ink hover:bg-ground sm:inline-flex"
-            aria-label={
-              stars === null
-                ? "Open Room on GitHub"
-                : `${stars} stars on GitHub`
-            }
-          >
-            <GitHubIcon size={14} />
-            {stars ? (
-              <>
-                <StarIcon size={12} className="text-muted" />
-                <span className="tabular-nums">{formatStars(stars)}</span>
-              </>
-            ) : (
-              "GitHub"
-            )}
-          </a>
+          {SHOW_GITHUB ? (
+            <a
+              href={links.github}
+              className="hidden items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-[13px] text-ink hover:bg-ground sm:inline-flex"
+              aria-label={
+                stars === null
+                  ? "Open Room on GitHub"
+                  : `${stars} stars on GitHub`
+              }
+            >
+              <GitHubIcon size={14} />
+              {stars ? (
+                <>
+                  <StarIcon size={12} className="text-muted" />
+                  <span className="tabular-nums">{formatStars(stars)}</span>
+                </>
+              ) : (
+                "GitHub"
+              )}
+            </a>
+          ) : null}
           {download ? (
             <DownloadButton href={download} />
           ) : (
